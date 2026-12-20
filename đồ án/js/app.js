@@ -16,6 +16,43 @@ function App() {
     }
   });
 
+    const [profile, setProfile] = useState(() => {
+    try {
+      const saved = window.localStorage.getItem('pitchfit_profile');
+      return saved
+        ? JSON.parse(saved)
+        : {
+            height: '',
+            weight: '',
+            gender: 'Male',
+            age: '',
+            goal: 'Speed',
+            level: 'Amateur',
+            sessionsPerWeek: '3',
+          };
+    } catch {
+      return {
+        height: '',
+        weight: '',
+        gender: 'Male',
+        age: '',
+        goal: 'Speed',
+        level: 'Amateur',
+        sessionsPerWeek: '3',
+      };
+    }
+  });
+
+
+  const handleSaveProfile = (updatedProfile) => {
+    setProfile(updatedProfile);
+    try {
+      window.localStorage.setItem('pitchfit_profile', JSON.stringify(updatedProfile));
+    } catch {
+      // Bỏ qua lỗi lưu trình duyệt nếu có
+    }
+  };
+
   const handleLogin = (newUser) => {
     setUser(newUser);
     try {
@@ -48,7 +85,14 @@ function App() {
     h(
       'main',
       { className: 'main-content' },
-      activePage === 'home' && h(HomeView, { onGoTracker: () => setActivePage('tracker'), user, showIdCard }),
+      activePage === 'home' &&
+        h(HomeView, {
+          onGoTracker: () => setActivePage('tracker'),
+          user,
+          showIdCard,
+          profile,
+          onSaveProfile: handleSaveProfile,
+        }),
       activePage === 'tracker' && h(TrackerView),
       activePage === 'nutrition' && h(BlankView),
       activePage === 'training' && h(BlankView)
