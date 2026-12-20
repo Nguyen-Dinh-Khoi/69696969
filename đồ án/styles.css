@@ -305,15 +305,117 @@ body,
 .home-gray-rects {
   flex: 1;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 0.75fr 1.25fr;
   gap: 18px;
 }
 
 .gray-rect-card {
-  background-color: #27272f;
-  border: 1px solid #353540;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
   border-radius: 18px;
   min-height: 100%;
+  padding: 18px 20px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.profile-widget-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.profile-widget-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--white);
+}
+
+.profile-saved-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--orange-bright);
+  background-color: rgba(255, 107, 0, 0.14);
+  border: 1px solid rgba(255, 107, 0, 0.4);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.profile-widget-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.profile-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.profile-row-3 {
+  display: grid;
+  grid-template-columns: 1.15fr 1.15fr 0.7fr;
+  gap: 10px;
+}
+
+.pw-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pw-field label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.pw-field input,
+.pw-field select {
+  width: 100%;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--white);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-family: inherit;
+  font-size: 0.84rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.pw-field input:focus,
+.pw-field select:focus {
+  border-color: var(--orange-primary);
+}
+
+.pw-submit-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.pw-hint {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.pw-save-btn {
+  padding: 8px 16px;
+  font-size: 0.84rem;
 }
 
 .home-welcome-section {
